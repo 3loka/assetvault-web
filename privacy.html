@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Vault — Privacy Policy</title>
+<style>
+  :root { --accent: #3b3bf0; --bg: #f2f2f7; --card: #fff; --text: #111318; --muted: #6b7280; --line: rgba(17,19,24,.08); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  header { background: linear-gradient(135deg, var(--accent), #5c48d9); color: #fff; padding: 22px 16px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 720px; margin: 0 auto; padding: 18px 16px 48px; }
+  section { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(17,19,24,.06); }
+  h2 { font-size: 16px; margin: 0 0 6px; }
+  p, li { font-size: 14px; color: #2b2f36; }
+  ul { padding-left: 20px; margin: 6px 0 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  .placeholder { background: #fff3cd; padding: 2px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Asset Vault — Privacy Policy</h1>
+  <p>Last updated: December 2026</p>
+</header>
+<main>
+  <section>
+    <h2>Who we are</h2>
+    <p>Asset Vault is a personal asset-tracking app that lets you record belongings, documents and who in your family can see them. This policy explains what information the app stores and how it is used.</p>
+  </section>
+
+  <section>
+    <h2>Information we collect</h2>
+    <ul>
+      <li><strong>Account information</strong> — your email address and display name. If you sign in with Google or Apple, we receive your email address and name from that provider; we do not receive your password.</li>
+      <li><strong>Vault content</strong> — the items you add (names, categories, values, notes, dates, valuation history) and the photos or PDF documents you upload.</li>
+      <li><strong>Sharing information</strong> — the email addresses you invite and the people you grant view or edit access to individual items.</li>
+      <li><strong>Activity</strong> — a record of who added, edited or deleted an item in your vault, so you and people you share with can see changes.</li>
+    </ul>
+    <p>We do not collect location data, advertising identifiers, or analytics/tracking data, and we do not use third-party advertising or tracking SDKs.</p>
+  </section>
+
+  <section>
+    <h2>How we store and use it</h2>
+    <ul>
+      <li>Data is stored on our backend provider, Supabase (PostgreSQL database, authentication and private file storage), solely to provide the app's features to you.</li>
+      <li>Uploaded documents are stored in a private storage bucket and are only reachable through short-lived signed links for people you have shared the item with.</li>
+      <li>Access rules are enforced on the server: a person can only read or change an item if you explicitly shared it with them.</li>
+      <li>We do not sell your information and do not share it with anyone except the people you choose and the infrastructure provider that hosts the service.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sharing</h2>
+    <p>You control sharing per item: nobody can see an item until you grant them view or edit access, and you can remove that access at any time. When you invite someone, their email address is stored to match the invite to their account.</p>
+  </section>
+
+  <section>
+    <h2>Your choices and deletion</h2>
+    <ul>
+      <li>You can edit or delete any item or document in the app.</li>
+      <li>You can remove anyone's access to an item at any time.</li>
+      <li>You can delete your entire account in the app: <strong>Shared → Security → Delete account</strong>. This permanently deletes your account, items, uploaded documents, categories and sharing. Encrypted provider backups may retain copies for a limited period until rotated.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Security</h2>
+    <p>All traffic between the app and our servers uses HTTPS/TLS. On-device you can optionally require Face ID (or your device passcode) to open the app, and the app hides its contents in the app switcher. Encrypted exports you create are protected by a passphrase you choose and are stored only where you save them.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Asset Vault is not directed to children under 13 and we do not knowingly collect information from them.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this policy or your data: <a href="mailto:trilok.ramakrishna@gmail.com">trilok.ramakrishna@gmail.com</a></p>
+  </section>
+</main>
+</body>
+</html>

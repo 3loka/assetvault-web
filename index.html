@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Asset Vault — Shared with you</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b3bf0'/%3E%3Cpath d='M32 11 53 24H11zM18 28h6v17h-6zM29 28h6v17h-6zM40 28h6v17h-6zM14 47h36v6H14z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --accent: #3b3bf0;
+    --accent-2: #5c48d9;
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #111318;
+    --muted: #6b7280;
+    --line: rgba(17, 19, 24, 0.08);
+    --green: #0f7a45;
+    --amber: #9a5b06;
+    --red: #c02626;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 2px 14px rgba(59, 59, 240, 0.25);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-name { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .brand-sub { font-size: 11px; opacity: 0.8; line-height: 1.2; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .who { font-size: 12px; opacity: 0.85; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 999px; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.16); color: #fff;
+  }
+  .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
+  .container { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(17, 19, 24, 0.06), 0 6px 20px rgba(17, 19, 24, 0.04);
+  }
+  h1 { font-size: 21px; line-height: 1.25; margin: 6px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  h3 { font-size: 15px; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .small { font-size: 12px; }
+  .invite-card { display: flex; flex-direction: column; gap: 6px; }
+  .invite-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(59, 59, 240, 0.11); color: var(--accent);
+  }
+  .code-chip {
+    margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg); border-radius: 12px; padding: 10px 12px;
+  }
+  .code-chip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; word-break: break-all; }
+  .auth-card { display: flex; flex-direction: column; gap: 6px; }
+  .oauth-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .btn-oauth {
+    background: #fff; color: var(--text); border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(17, 19, 24, 0.05);
+  }
+  .btn-oauth:active { background: var(--bg); }
+  .oauth-mark {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex: 0 0 auto;
+  }
+  .oauth-g { background: #fff; border: 1px solid #dadce0; color: #4285F4; }
+  .oauth-apple { background: #111318; color: #fff; }
+  .or-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 3px; margin-bottom: 8px; }
+  .tab {
+    flex: 1; border: 0; background: transparent; padding: 9px 10px; border-radius: 9px;
+    font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer;
+  }
+  .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(17, 19, 24, 0.12); }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+  .input {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; font-size: 16px; background: #fff; color: var(--text);
+    outline: none; -webkit-appearance: none; appearance: none;
+  }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 59, 240, 0.15); }
+  .error {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(192, 38, 38, 0.08); color: var(--red); font-size: 13px; line-height: 1.4;
+    word-break: break-word;
+  }
+  .banner { padding: 11px 13px; border-radius: 13px; font-size: 13px; line-height: 1.4; }
+  .banner-info { background: rgba(15, 122, 69, 0.09); color: var(--green); }
+  .banner-warn { background: rgba(154, 91, 6, 0.1); color: var(--amber); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 13px; padding: 12px 16px;
+    font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px;
+  }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:active { background: #2f2fd0; }
+  .btn-secondary { background: rgba(59, 59, 240, 0.1); color: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-block { width: 100%; margin-top: 12px; }
+  .fineprint { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .footnote { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 12px; line-height: 1.45; }
+  .code-card { display: flex; flex-direction: column; }
+  .code-row { display: flex; gap: 8px; margin-top: 6px; }
+  .code-row .input { flex: 1; min-width: 0; }
+  .code-row .btn { flex: 0 0 auto; padding: 12px 18px; }
+  .hero {
+    border-radius: 20px; padding: 18px; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 24px rgba(59, 59, 240, 0.22);
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8; }
+  .hero-value { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-top: 8px; }
+  .hero-sub { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-light { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .pill-amber { background: rgba(154, 91, 6, 0.12); color: var(--amber); }
+  .pill-soft { background: rgba(59, 59, 240, 0.1); color: var(--accent); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; margin: 8px 4px -2px; }
+  .asset { display: flex; flex-direction: column; gap: 10px; }
+  .asset-head { display: flex; align-items: flex-start; gap: 12px; }
+  .cat-badge {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .asset-title-wrap { min-width: 0; flex: 1; }
+  .asset-name { word-break: break-word; }
+  .cover { width: 100%; max-height: 220px; object-fit: cover; border-radius: 13px; display: block; background: var(--bg); }
+  .asset-value { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .value { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .fields {
+    margin: 0; display: grid; grid-template-columns: 1fr; gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .field { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .field dt { font-size: 12px; color: var(--muted); flex: 0 0 auto; }
+  .field dd { margin: 0; font-size: 13px; text-align: right; word-break: break-word; }
+  .meta-line { font-size: 12px; color: var(--muted); }
+  .docs { display: flex; flex-direction: column; gap: 6px; }
+  .docs-title { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .doc-btn {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 500;
+    text-align: left; cursor: pointer;
+  }
+  .doc-btn span:nth-of-type(1) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-open { color: var(--accent); font-weight: 700; flex: 0 0 auto; }
+  .actions { display: flex; justify-content: center; }
+  .actions .btn { padding: 10px 18px; }
+  .loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 16px; }
+  .spinner {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 3px solid rgba(59, 59, 240, 0.2); border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .blocked { display: flex; flex-direction: column; gap: 8px; }
+  .empty { text-align: left; }
+  .toast {
+    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: rgba(17, 19, 24, 0.92); color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: 13px;
+    max-width: calc(100vw - 32px); text-align: center; z-index: 50;
+  }
+  @media (min-width: 560px) {
+    .fields { grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+
+  // Public client config. The publishable key is designed to be shipped to clients;
+  // row level security in Postgres is what protects the data.
+  var SUPABASE_URL = 'https://yktwgcosjqjgedazjzss.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_JVVRCkyntmE4FdRHlsDAAQ_I1Dp83zw';
+  var STORAGE_KEY = 'assetvault.web.session';
+  var PKCE_KEY = 'assetvault.web.pkce';
+
+  var PATHS = {
+    vault: 'M3 10.5 12 4l9 6.5M5 10v9m4.5-9v9m5-9v9m4.5-9v9M3 19h18',
+    lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z',
+    logout: 'M9 5H5v14h4M13 8l4 4-4 4M17 12H9',
+    refresh: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v6h-6',
+    doc: 'M7 3h7l4 4v14H7zM14 3v4h4'
+  };
+
+  // ---------------------------------------------------------------- helpers
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      appendChild(node, arguments[i]);
+    }
+    return node;
+  }
+
+  function appendChild(node, child) {
+    if (child === null || child === undefined || child === false) return;
+    if (Array.isArray(child)) {
+      for (var i = 0; i < child.length; i++) appendChild(node, child[i]);
+      return;
+    }
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+
+  function icon(path, size) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', size || 18);
+    svg.setAttribute('height', size || 18);
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', path);
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '1.8');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    return svg;
+  }
+
+  function showToast(message) {
+    var old = document.querySelector('.toast');
+    if (old) old.remove();
+    var t = el('div', { class: 'toast', role: 'status', text: message });
+    document.body.append(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 3200);
+  }
+
+  function extractToken(input) {
+    var s = String(input || '').trim();
+    if (!s) return '';
+    var m = s.match(/[?&]invite=([^&#\s]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    m = s.match(/\/invite\/([^/?#\s]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    m = s.match(/#\/?invite[=\/]([^?&#\s]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    return s;
+  }
+
+  function getTokenFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('invite')) return params.get('invite').trim();
+    if (params.get('token')) return params.get('token').trim();
+    var m = window.location.pathname.match(/\/invite\/([^/]+)/);
+    if (m) return decodeURIComponent(m[1]).trim();
+    if (window.location.hash) {
+      var hm = window.location.hash.match(/invite[=\/]([^?&#]+)/);
+      if (hm) return decodeURIComponent(hm[1]).trim();
+    }
+    return '';
+  }
+
+  function formatINR(value) {
+    var n = Number(value) || 0;
+    try {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+    } catch (e) {
+      return '\u20B9' + Math.round(n).toLocaleString('en-IN');
+    }
+  }
+
+  function parseJsonArray(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === 'string') {
+      try {
+        var parsed = JSON.parse(v);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+    return [];
+  }
+
+  var CATEGORY_META = {
+    'jewellery': { color: '#be185d', bg: '#fce7f3', icon: '\u2726' },
+    'real estate': { color: '#c2410c', bg: '#ffedd5', icon: '\u2302' },
+    'insurance': { color: '#1d4ed8', bg: '#dbeafe', icon: '\u26e8' },
+    'documents': { color: '#6d28d9', bg: '#ede9fe', icon: '\u25A4' }
+  };
+
+  function categoryMeta(name) {
+    return CATEGORY_META[String(name || '').toLowerCase()] || { color: '#374151', bg: '#e5e7eb', icon: '\u25C6' };
+  }
+
+  // ---------------------------------------------------------------- session
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token || !s.user) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(session) {
+    try {
+      if (session) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* private mode: session lives for this page only */ }
+  }
+
+  function normalizeSession(data) {
+    return {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Date.now() + ((data.expires_in || 3600) * 1000),
+      user: data.user || (data.id ? data : null)
+    };
+  }
+
+  async function refreshSession() {
+    var session = loadSession();
+    if (!session || !session.refresh_token) return false;
+    try {
+      var res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      if (!res.ok) return false;
+      var data = await res.json();
+      if (!data.access_token) return false;
+      saveSession(normalizeSession(data));
+      state.session = loadSession();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------------------------------------------------------------- OAuth (Google / Apple)
+  function base64urlFromBytes(bytes) {
+    var str = '';
+    for (var i = 0; i < bytes.length; i++) str += String.fromCharCode(bytes[i]);
+    return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function randomVerifier() {
+    var bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return base64urlFromBytes(bytes);
+  }
+
+  async function pkceChallenge(verifier) {
+    var data = new TextEncoder().encode(verifier);
+    var digest = await crypto.subtle.digest('SHA-256', data);
+    return base64urlFromBytes(new Uint8Array(digest));
+  }
+
+  function providerEnabled(provider) {
+    return fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_KEY } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) { return !!(data && data.external && data.external[provider]); })
+      .catch(function () { return false; });
+  }
+
+  function cleanOAuthParamsFromUrl() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      ['code', 'error', 'error_description', 'error_code', 'state'].forEach(function (k) { params.delete(k); });
+      var qs = params.toString();
+      var clean = window.location.origin + window.location.pathname + (qs ? '?' + qs : '');
+      window.history.replaceState(null, '', clean);
+    } catch (e) { /* ignore */ }
+  }
+
+  async function completeOAuthIfNeeded() {
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get('code');
+    var oauthError = params.get('error_description') || params.get('error');
+    var hash = window.location.hash || '';
+    var hashParams = new URLSearchParams(hash.replace(/^#/, ''));
+
+    if (oauthError) {
+      state.oauthError = oauthError;
+      cleanOAuthParamsFromUrl();
+      return;
+    }
+
+    if (code) {
+      var verifier = null;
+      try { verifier = sessionStorage.getItem(PKCE_KEY); } catch (e) { /* ignore */ }
+      if (verifier) {
+        try {
+          var data = await api('/auth/v1/token?grant_type=pkce', {
+            method: 'POST',
+            auth: false,
+            body: { auth_code: code, code_verifier: verifier }
+          });
+          if (data && data.access_token) {
+            saveSession(normalizeSession(data));
+            state.session = loadSession();
+          }
+        } catch (err) {
+          state.oauthError = err.message || 'Social sign-in failed. Please try again.';
+        }
+        try { sessionStorage.removeItem(PKCE_KEY); } catch (e) { /* ignore */ }
+      } else {
+        state.oauthError = 'Sign-in session expired. Please try again.';
+      }
+      cleanOAuthParamsFromUrl();
+      return;
+    }
+
+    if (hashParams.get('access_token') && hashParams.get('refresh_token')) {
+      var accessToken = hashParams.get('access_token');
+      var refreshToken = hashParams.get('refresh_token');
+      var expiresIn = Number(hashParams.get('expires_in')) || 3600;
+      try {
+        var res = await fetch(SUPABASE_URL + '/auth/v1/user', {
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + accessToken }
+        });
+        if (res.ok) {
+          var user = await res.json();
+          saveSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+            expires_at: Date.now() + expiresIn * 1000,
+            user: user
+          });
+          state.session = loadSession();
+        }
+      } catch (e) { /* ignore */ }
+      try { window.history.replaceState(null, '', window.location.origin + window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
+    }
+  }
+
+  async function startOAuth(provider) {
+    state.error = null;
+    state.notice = null;
+    try {
+      var enabled = await providerEnabled(provider);
+      if (!enabled) {
+        state.error = provider === 'google'
+          ? 'Google sign-in isn\'t enabled for this project yet. Enable it in Supabase → Authentication → Providers → Google.'
+          : 'Sign in with Apple isn\'t enabled for this project yet. Enable it in Supabase → Authentication → Providers → Apple.';
+        render();
+        return;
+      }
+      var verifier = randomVerifier();
+      var challenge = await pkceChallenge(verifier);
+      try { sessionStorage.setItem(PKCE_KEY, verifier); } catch (e) { /* ignore */ }
+      var redirectTo = window.location.origin + window.location.pathname + (state.token ? '?invite=' + encodeURIComponent(state.token) : '');
+      var url = SUPABASE_URL + '/auth/v1/authorize?provider=' + encodeURIComponent(provider)
+        + '&redirect_to=' + encodeURIComponent(redirectTo)
+        + '&code_challenge=' + encodeURIComponent(challenge)
+        + '&code_challenge_method=s256';
+      window.location.href = url;
+    } catch (err) {
+      state.error = err.message || 'Could not start sign-in.';
+      render();
+    }
+  }
+
+  function appleMark() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var wrap = el('span', { class: 'oauth-mark oauth-apple' });
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '11');
+    svg.setAttribute('height', '13');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('fill', 'currentColor');
+    p.setAttribute('d', 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701');
+    svg.appendChild(p);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  // ---------------------------------------------------------------- API
+  async function api(path, options) {
+    options = options || {};
+    var method = options.method || 'GET';
+    var auth = options.auth !== false;
+    var session = loadSession();
+    var headers = { apikey: SUPABASE_KEY };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (auth && session && session.access_token) headers.Authorization = 'Bearer ' + session.access_token;
+    if (options.headers) {
+      for (var k in options.headers) headers[k] = options.headers[k];
+    }
+
+    var res;
+    try {
+      res = await fetch(SUPABASE_URL + path, {
+        method: method,
+        headers: headers,
+        body: options.body !== undefined ? JSON.stringify(options.body) : undefined
+      });
+    } catch (networkError) {
+      var offline = new Error('Could not reach the server. Check your connection and try again.');
+      offline.status = 0;
+      throw offline;
+    }
+
+    if (res.status === 401 && auth && !options._retried) {
+      var refreshed = await refreshSession();
+      if (refreshed) {
+        return api(path, {
+          method: method,
+          body: options.body,
+          auth: auth,
+          headers: options.headers,
+          _retried: true
+        });
+      }
+    }
+
+    var text = await res.text();
+    var data = null;
+    if (text) {
+      try { data = JSON.parse(text); } catch (e) { data = text; }
+    }
+    if (!res.ok) {
+      var msg = (data && (data.message || data.error_description || data.msg || data.error || data.hint)) || ('Request failed (' + res.status + ')');
+      var err = new Error(String(msg));
+      err.status = res.status;
+      err.code = data && data.code;
+      throw err;
+    }
+    return data;
+  }
+
+  async function getSignedUrl(storagePath) {
+    var encoded = String(storagePath).split('/').map(encodeURIComponent).join('/');
+    var data = await api('/storage/v1/object/sign/vault-documents/' + encoded, {
+      method: 'POST',
+      body: { expiresIn: 3600 }
+    });
+    if (!data || !data.signedURL) throw new Error('Could not create a download link');
+    return SUPABASE_URL + '/storage/v1' + data.signedURL;
+  }
+
+  // ---------------------------------------------------------------- state
+  var state = {
+    token: getTokenFromUrl(),
+    session: loadSession(),
+    view: 'loading',
+    busy: false,
+    error: null,
+    notice: null,
+    inviteNotice: null,
+    authMode: 'signin',
+    form: { email: '', password: '', name: '', code: '' },
+    oauthError: null,
+    items: [],
+    profiles: {}
+  };
+
+  // ---------------------------------------------------------------- flow
+  async function boot() {
+    await completeOAuthIfNeeded();
+    if (state.oauthError) {
+      state.error = state.oauthError;
+      state.oauthError = null;
+    }
+    state.session = loadSession();
+    if (state.session) {
+      await enterSignedIn();
+    } else {
+      state.view = 'auth';
+      render();
+    }
+  }
+
+  async function enterSignedIn() {
+    state.session = loadSession() || state.session;
+    state.view = 'loading';
+    state.error = null;
+    state.notice = null;
+    state.inviteNotice = null;
+    render();
+
+    if (state.token) {
+      try {
+        await api('/rest/v1/rpc/redeem_invite', { method: 'POST', body: { p_token: state.token } });
+        state.inviteNotice = 'Invite accepted — you now have access to the items shared with you.';
+        state.token = '';
+      } catch (err) {
+        var msg = String(err.message || '');
+        if (/already used|not found/i.test(msg)) {
+          state.inviteNotice = 'This invite has already been redeemed. Showing anything currently shared with your account.';
+          state.token = '';
+        } else if (/different email/i.test(msg)) {
+          state.error = 'This invite was sent to a different email address. You are signed in as ' + ((state.session && state.session.user && state.session.user.email) || 'another account') + '.';
+          state.view = 'blocked';
+          render();
+          return;
+        } else {
+          state.inviteNotice = 'Could not redeem the invite: ' + msg;
+        }
+      }
+    }
+
+    await loadItems();
+  }
+
+  async function loadItems() {
+    try {
+      var select = [
+        'id', 'name', 'category', 'value', 'liability', 'fields', 'valuations',
+        'cover_path', 'owner_id', 'last_edited_at',
+        'documents(id,name,kind,storage_path,created_at)',
+        'grants(grantee_id,role)'
+      ].join(',');
+      var assets = await api('/rest/v1/assets?select=' + encodeURIComponent(select) + '&order=name.asc');
+      var session = loadSession() || state.session;
+      var userId = session && session.user && session.user.id;
+      var shared = (assets || []).filter(function (a) {
+        return a.owner_id !== userId && (a.grants || []).some(function (g) { return g.grantee_id === userId; });
+      });
+
+      var profiles = {};
+      if (shared.length) {
+        try {
+          var rows = await api('/rest/v1/profiles?select=id,name,email');
+          (rows || []).forEach(function (p) { profiles[p.id] = p; });
+        } catch (e) { /* owner name falls back to "Family member" */ }
+      }
+
+      state.items = shared;
+      state.profiles = profiles;
+      state.view = 'items';
+      state.error = null;
+    } catch (err) {
+      if (err.status === 401) {
+        saveSession(null);
+        state.session = null;
+        state.view = 'auth';
+        state.error = 'Your session expired. Please sign in again.';
+      } else {
+        state.error = err.message || 'Could not load shared items.';
+        state.view = 'error';
+      }
+    }
+    render();
+  }
+
+  async function handleAuth() {
+    if (state.busy) return;
+    var email = state.form.email.trim().toLowerCase();
+    var password = state.form.password;
+    var name = state.form.name.trim();
+    state.error = null;
+    state.notice = null;
+
+    if (!email || email.indexOf('@') === -1) {
+      state.error = 'Enter a valid email address.';
+      render();
+      return;
+    }
+    if (password.length < 6) {
+      state.error = 'Password must be at least 6 characters.';
+      render();
+      return;
+    }
+    if (state.authMode === 'signup' && !name) {
+      state.error = 'Enter your name.';
+      render();
+      return;
+    }
+
+    state.busy = true;
+    render();
+
+    try {
+      if (state.authMode === 'signup') {
+        var created = await api('/auth/v1/signup', {
+          method: 'POST',
+          auth: false,
+          body: { email: email, password: password, data: { name: name } }
+        });
+        if (created && created.access_token) {
+          saveSession(normalizeSession(created));
+          state.session = loadSession();
+          state.busy = false;
+          state.form.password = '';
+          await enterSignedIn();
+          return;
+        }
+        state.busy = false;
+        state.authMode = 'signin';
+        state.form.password = '';
+        state.notice = 'Account created. Check ' + email + ' for a confirmation link, then sign in here.';
+        render();
+        return;
+      } else {
+        var tokenData = await api('/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          auth: false,
+          body: { email: email, password: password }
+        });
+        saveSession(normalizeSession(tokenData));
+        state.session = loadSession();
+        state.busy = false;
+        state.form.password = '';
+        await enterSignedIn();
+        return;
+      }
+    } catch (err) {
+      state.busy = false;
+      state.error = err.message || 'Something went wrong. Please try again.';
+      render();
+    }
+  }
+
+  async function handleSignOut() {
+    try {
+      if (loadSession()) {
+        await api('/auth/v1/logout', { method: 'POST' });
+      }
+    } catch (e) { /* clear locally regardless */ }
+    saveSession(null);
+    state.session = null;
+    state.items = [];
+    state.profiles = {};
+    state.view = 'auth';
+    state.error = null;
+    state.notice = null;
+    state.inviteNotice = null;
+    state.form.password = '';
+    render();
+  }
+
+  async function openDocument(doc, btn) {
+    var win = null;
+    try { win = window.open('about:blank', '_blank'); } catch (e) { win = null; }
+    var label = btn.querySelector('.doc-open');
+    if (label) label.textContent = 'Opening\u2026';
+    try {
+      var url = await getSignedUrl(doc.storage_path);
+      if (win) win.location.href = url;
+      else window.location.href = url;
+      if (label) label.textContent = 'Open \u2197';
+    } catch (err) {
+      if (win) { try { win.close(); } catch (e) { /* ignore */ } }
+      if (label) label.textContent = 'Failed';
+      showToast('Could not open document: ' + (err.message || 'unknown error'));
+      setTimeout(function () { if (label) label.textContent = 'Open \u2197'; }, 2500);
+    }
+  }
+
+  // ---------------------------------------------------------------- render
+  function renderHeader() {
+    var bar = el('header', { class: 'topbar' },
+      el('div', { class: 'brand' },
+        icon(PATHS.vault, 22),
+        el('div', null,
+          el('div', { class: 'brand-name', text: 'Asset Vault' }),
+          el('div', { class: 'brand-sub', text: 'Shared view' })
+        )
+      ),
+      el('div', { class: 'topbar-right' })
+    );
+    var right = bar.querySelector('.topbar-right');
+    if (state.session) {
+      var email = (state.session.user && state.session.user.email) || '';
+      appendChild(right, [
+        el('span', { class: 'who', title: email, text: email }),
+        el('button', {
+          class: 'icon-btn', type: 'button', title: 'Sign out', 'aria-label': 'Sign out',
+          onclick: handleSignOut
+        }, icon(PATHS.logout, 18))
+      ]);
+    }
+    return bar;
+  }
+
+  function renderAuth() {
+    var frag = document.createDocumentFragment();
+    if (state.inviteNotice) {
+      frag.append(el('div', { class: 'banner banner-warn', text: state.inviteNotice }));
+    }
+
+    var inviteCard = el('section', { class: 'card invite-card' });
+    if (state.token) {
+      appendChild(inviteCard, [
+        el('div', { class: 'invite-icon' }, icon(PATHS.lock, 22)),
+        el('h1', { text: 'You\u2019ve been invited' }),
+        el('p', { class: 'muted', text: 'Sign in or create an account with the email address that received this invite to see the items your family member shared with you.' }),
+        el('div', { class: 'code-chip' },
+          el('span', { class: 'muted small', text: 'Invite code' }),
+          el('code', { text: state.token })
+        )
+      ]);
+    } else {
+      appendChild(inviteCard, [
+        el('div', { class: 'invite-icon' }, icon(PATHS.vault, 22)),
+        el('h1', { text: 'Shared with you' }),
+        el('p', { class: 'muted', text: 'Sign in to see the items shared with your account, or paste an invite code below.' })
+      ]);
+    }
+    frag.append(inviteCard);
+
+    var authCard = el('section', { class: 'card auth-card' });
+    authCard.append(el('div', { class: 'oauth-row' },
+      el('button', {
+        class: 'btn btn-oauth', type: 'button',
+        onclick: function () { startOAuth('google'); }
+      }, el('span', { class: 'oauth-mark oauth-g', text: 'G' }), 'Continue with Google'),
+      el('button', {
+        class: 'btn btn-oauth', type: 'button',
+        onclick: function () { startOAuth('apple'); }
+      }, appleMark(), 'Continue with Apple')
+    ));
+    authCard.append(el('div', { class: 'or-divider' }, el('span', { text: 'or use email' })));
+    authCard.append(el('div', { class: 'tabs' },
+      el('button', {
+        type: 'button',
+        class: 'tab' + (state.authMode === 'signin' ? ' active' : ''),
+        onclick: function () { state.authMode = 'signin'; state.error = null; state.notice = null; render(); }
+      }, 'Sign in'),
+      el('button', {
+        type: 'button',
+        class: 'tab' + (state.authMode === 'signup' ? ' active' : ''),
+        onclick: function () { state.authMode = 'signup'; state.error = null; state.notice = null; render(); }
+      }, 'Create account')
+    ));
+
+    if (state.authMode === 'signup') {
+      appendChild(authCard, [
+        el('label', { class: 'field-label', for: 'name', text: 'Your name' }),
+        el('input', {
+          id: 'name', class: 'input', type: 'text', autocomplete: 'name', placeholder: 'Meera Sharma',
+          value: state.form.name, oninput: function (e) { state.form.name = e.target.value; }
+        })
+      ]);
+    }
+    appendChild(authCard, [
+      el('label', { class: 'field-label', for: 'email', text: 'Email' }),
+      el('input', {
+        id: 'email', class: 'input', type: 'email', autocomplete: 'email', inputmode: 'email',
+        autocapitalize: 'none', spellcheck: 'false', placeholder: 'name@example.com',
+        value: state.form.email, oninput: function (e) { state.form.email = e.target.value; }
+      }),
+      el('label', { class: 'field-label', for: 'password', text: 'Password' }),
+      el('input', {
+        id: 'password', class: 'input', type: 'password',
+        autocomplete: state.authMode === 'signup' ? 'new-password' : 'current-password',
+        placeholder: state.authMode === 'signup' ? 'At least 6 characters' : 'Your password',
+        value: state.form.password,
+        oninput: function (e) { state.form.password = e.target.value; },
+        onkeydown: function (e) { if (e.key === 'Enter') handleAuth(); }
+      })
+    ]);
+
+    if (state.error) authCard.append(el('div', { class: 'error', role: 'alert', text: state.error }));
+    if (state.notice) authCard.append(el('div', { class: 'banner banner-info', text: state.notice }));
+
+    appendChild(authCard, [
+      el('button', {
+        class: 'btn btn-primary btn-block', type: 'button', disabled: state.busy, onclick: handleAuth
+      }, state.busy
+        ? (state.authMode === 'signup' ? 'Creating account\u2026' : 'Signing in\u2026')
+        : (state.authMode === 'signup' ? 'Create account' : 'Sign in')),
+      el('p', {
+        class: 'fineprint',
+        text: state.authMode === 'signup'
+          ? 'Use the email address your invite was sent to. If the project requires email confirmation, you\u2019ll get a link in your inbox first.'
+          : 'Use the email address your invite was sent to.'
+      })
+    ]);
+    frag.append(authCard);
+
+    var codeCard = el('section', { class: 'card code-card' },
+      el('label', { class: 'field-label', for: 'code', text: 'Have an invite code or link?' }),
+      el('div', { class: 'code-row' },
+        el('input', {
+          id: 'code', class: 'input', type: 'text', autocapitalize: 'none', autocomplete: 'off',
+          placeholder: 'Paste code or link', value: state.form.code,
+          oninput: function (e) { state.form.code = e.target.value; },
+          onkeydown: function (e) {
+            if (e.key !== 'Enter') return;
+            var t = extractToken(state.form.code);
+            if (t) { state.token = t; state.form.code = ''; state.error = null; render(); }
+          }
+        }),
+        el('button', {
+          class: 'btn btn-secondary', type: 'button',
+          onclick: function () {
+            var t = extractToken(state.form.code);
+            if (t) { state.token = t; state.form.code = ''; state.error = null; render(); }
+          }
+        }, 'Use')
+      )
+    );
+    frag.append(codeCard);
+
+    frag.append(el('p', {
+      class: 'footnote',
+      text: 'This page is read-only. Access is enforced by the vault\u2019s database rules \u2014 you only see items explicitly shared with you.'
+    }));
+    return frag;
+  }
+
+  function renderBlocked() {
+    return el('section', { class: 'card blocked' },
+      el('div', { class: 'invite-icon' }, icon(PATHS.lock, 22)),
+      el('h1', { text: 'Wrong account' }),
+      el('p', { class: 'muted', text: state.error || 'This invite was sent to a different email address.' }),
+      el('p', { class: 'fineprint', text: 'Sign out and sign in with the email address that received the invite, or create an account with that email.' }),
+      el('button', {
+        class: 'btn btn-primary btn-block', type: 'button', onclick: handleSignOut
+      }, 'Sign out and try another account')
+    );
+  }
+
+  function renderError() {
+    return el('section', { class: 'card blocked' },
+      el('h1', { text: 'Something went wrong' }),
+      el('p', { class: 'muted', text: state.error || 'Could not load shared items.' }),
+      el('button', {
+        class: 'btn btn-primary btn-block', type: 'button',
+        onclick: function () { if (state.session) enterSignedIn(); else { state.view = 'auth'; render(); } }
+      }, 'Try again'),
+      el('button', { class: 'btn btn-ghost btn-block', type: 'button', onclick: handleSignOut }, 'Sign out')
+    );
+  }
+
+  function renderAssetCard(asset) {
+    var meta = categoryMeta(asset.category);
+    var owner = (state.profiles[asset.owner_id] && state.profiles[asset.owner_id].name) || 'Family member';
+    var userId = state.session && state.session.user && state.session.user.id;
+    var grant = (asset.grants || []).find(function (g) { return g.grantee_id === userId; });
+    var role = grant && grant.role === 'edit' ? 'Can edit in the app' : 'View only';
+
+    var card = el('article', { class: 'card asset' });
+
+    card.append(el('div', { class: 'asset-head' },
+      el('div', { class: 'cat-badge', style: 'background:' + meta.bg + ';color:' + meta.color, text: meta.icon }),
+      el('div', { class: 'asset-title-wrap' },
+        el('h3', { class: 'asset-name', text: asset.name }),
+        el('div', { class: 'muted small', text: 'Shared by ' + owner })
+      )
+    ));
+
+    if (asset.cover_path) {
+      var img = el('img', { class: 'cover', alt: 'Cover photo for ' + asset.name });
+      appendChild(card, img);
+      getSignedUrl(asset.cover_path).then(function (url) {
+        img.src = url;
+        img.addEventListener('error', function () { img.remove(); });
+      }).catch(function () { img.remove(); });
+    }
+
+    var valueRow = el('div', { class: 'asset-value' },
+      el('span', { class: 'value', text: formatINR(asset.value) }),
+      asset.liability ? el('span', { class: 'pill pill-amber', text: 'Liability' }) : null,
+      el('span', { class: 'pill pill-soft', text: role })
+    );
+    card.append(valueRow);
+
+    var fields = parseJsonArray(asset.fields).filter(function (f) {
+      return f && f.value !== undefined && f.value !== null && String(f.value).trim() !== '';
+    });
+    if (fields.length) {
+      var dl = el('dl', { class: 'fields' });
+      fields.forEach(function (f) {
+        dl.append(el('div', { class: 'field' },
+          el('dt', { text: String(f.label || '') }),
+          el('dd', { text: String(f.value) })
+        ));
+      });
+      card.append(dl);
+    }
+
+    var vals = parseJsonArray(asset.valuations)
+      .filter(function (v) { return v && v.date && (typeof v.value === 'number' || typeof v.value === 'string'); })
+      .sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+    if (vals.length) {
+      var last = vals[vals.length - 1];
+      var d = new Date(last.date);
+      var dateText = isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      card.append(el('div', {
+        class: 'meta-line',
+        text: 'Last valuation: ' + formatINR(last.value) + (dateText ? ' \u00B7 ' + dateText : '')
+      }));
+    }
+
+    var docs = (asset.documents || []).filter(function (d) { return d && d.storage_path; })
+      .slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    if (docs.length) {
+      var docsBox = el('div', { class: 'docs' },
+        el('div', { class: 'docs-title', text: 'Documents (' + docs.length + ')' })
+      );
+      docs.forEach(function (doc) {
+        var btn = el('button', { class: 'doc-btn', type: 'button' },
+          icon(PATHS.doc, 16),
+          el('span', { text: doc.name + (doc.kind ? ' \u00B7 ' + doc.kind : '') }),
+          el('span', { class: 'doc-open', text: 'Open \u2197' })
+        );
+        btn.addEventListener('click', function () { openDocument(doc, btn); });
+        docsBox.append(btn);
+      });
+      card.append(docsBox);
+    }
+
+    return card;
+  }
+
+  function renderItems() {
+    var frag = document.createDocumentFragment();
+    var items = state.items;
+
+    if (state.inviteNotice) {
+      frag.append(el('div', { class: 'banner banner-info', text: state.inviteNotice }));
+    }
+
+    var total = items.filter(function (a) { return !a.liability; })
+      .reduce(function (sum, a) { return sum + (Number(a.value) || 0); }, 0);
+
+    frag.append(el('section', { class: 'hero' },
+      el('div', { class: 'hero-top' },
+        el('div', { class: 'hero-label', text: 'SHARED WITH YOU' }),
+        el('span', { class: 'pill pill-light' }, icon(PATHS.lock, 12), 'Read-only')
+      ),
+      el('div', { class: 'hero-value', text: formatINR(total) }),
+      el('div', {
+        class: 'hero-sub',
+        text: items.length + ' item' + (items.length === 1 ? '' : 's') + ' shared with your account'
+      })
+    ));
+
+    if (!items.length) {
+      appendChild(frag, [
+        el('section', { class: 'card empty' },
+          el('h2', { text: 'Nothing shared yet' }),
+          el('p', {
+            class: 'muted',
+            text: 'Your invite is accepted, but the vault owner hasn\u2019t shared any items with you yet. Ask them to share an item or a category from the Shared tab in the app, then refresh here.'
+          })
+        ),
+        el('div', { class: 'actions' },
+          el('button', { class: 'btn btn-secondary', type: 'button', onclick: enterSignedIn },
+            icon(PATHS.refresh, 16), 'Refresh')
+        )
+      ]);
+    } else {
+      var groups = new Map();
+      items.forEach(function (a) {
+        var key = a.category || 'Other';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(a);
+      });
+      groups.forEach(function (groupItems, category) {
+        frag.append(el('div', { class: 'section-title', text: String(category).toUpperCase() }));
+        groupItems.forEach(function (asset) {
+          frag.append(renderAssetCard(asset));
+        });
+      });
+      frag.append(el('div', { class: 'actions' },
+        el('button', { class: 'btn btn-secondary', type: 'button', onclick: enterSignedIn },
+          icon(PATHS.refresh, 16), 'Refresh')
+      ));
+    }
+
+    frag.append(el('p', {
+      class: 'footnote',
+      text: 'Read-only web view. Only items explicitly shared with your account are shown; nothing here can be edited from the browser.'
+    }));
+    return frag;
+  }
+
+  function render() {
+    var root = document.getElementById('app');
+    root.replaceChildren();
+    root.append(renderHeader());
+    var main = el('main', { class: 'container' });
+
+    if (state.view === 'loading') {
+      main.append(el('div', { class: 'loading' },
+        el('div', { class: 'spinner' }),
+        el('p', { class: 'muted', text: state.token ? 'Checking your invite\u2026' : 'Loading your shared items\u2026' })
+      ));
+    } else if (state.view === 'auth') {
+      main.append(renderAuth());
+    } else if (state.view === 'blocked') {
+      main.append(renderBlocked());
+    } else if (state.view === 'error') {
+      main.append(renderError());
+    } else if (state.view === 'items') {
+      main.append(renderItems());
+    }
+    root.append(main);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
